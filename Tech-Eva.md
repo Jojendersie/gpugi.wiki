@@ -1,6 +1,6 @@
-CUDA:
+## CUDA
 
-3.0 (Andreas Desktop) VS 5.0 (Johannes)
+Compute Capabilities: 3.0 (Andreas Desktop) VS 5.0 (Johannes)
 * 32bit integer atomics (shared + global)
 * 64bit atomics (shared + global)
 * Voting (+ballot)
@@ -14,7 +14,7 @@ CUDA:
 * 3D Tex 65536 * 32768 * 2048
 
 
-GLSL:
+## GLSL:
 
 * 32bit integer atomics (shared + global): YES
 ** float atomics
@@ -29,11 +29,13 @@ GLSL:
 * 2D Tex 16k * 16k
 * 3D Tex 2048 * 2048 * 2048
 
-
+# Pro/Con
 
 PRO OpenGL:
+
 * Rasterizer more intuitive
 * no large vendor specific library
+
 CONTRA:
 * driver mud
 
@@ -41,5 +43,6 @@ PRO CUDA:
 * 64 bit atomics
 * NSight
 * more memory
+
 CONTRA CUDA:
 * fat lib
