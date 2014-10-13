@@ -18,8 +18,8 @@
 * Mip mapping gives "unbiased" input for BRDF on (sub-)triangles
 
 * Lightsample storing A
-** Put into "vertex" cache of light
-** Reduce pass (weight all, merge only "lightweight")
-** Vertices have a size (relevant for the random connected samples)
-** Different sized samples
-** Divide into light and view-pass samples - connect randomly only to light vertices
+  * Put into "vertex" cache of light
+  * Reduce pass (weight all, merge only "lightweight")
+  * Vertices have a size (relevant for the random connected samples)
+  * Different sized samples
+  * Divide into light and view-pass samples - connect randomly only to light vertices
