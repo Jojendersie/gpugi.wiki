@@ -8,8 +8,8 @@
 
 * Load initial hierarchy
 * On query (via a buffer by the GPU):
-** If in hierarchy -> load more
-** If triangle hit -> position known -> do nothing
+  * If in hierarchy -> load more
+  * If triangle hit -> position known -> do nothing
 
 # GPU Side Runtime
 
