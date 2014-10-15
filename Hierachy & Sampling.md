@@ -24,4 +24,12 @@
   * Divide into light and view-pass samples
     * random connections only to light vertices    
     * gathering/radiance estimate for both types
-  * reduce pass (weight all, merge only "lightweight")
+  * compression pass (weight all, merge only "lightweight")
+    * goal: keep important samples while saving fewer samples
+    * delete randomly to avoid biasing due to start conditions
+
+## Passes
+* Light sample creation
+  * kernel for each light type, generates samples for light light cache
+* Hitpoint sample creation
+* compression (?)
