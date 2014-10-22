@@ -6,10 +6,11 @@ Brute Force method: Generate random rays (uniform), calculate BRDF to attenuate 
 -> Bad convergence to expect.
 
 Opposed to: Importance Sampling. Sample either with exact probability or with almost correct probability and weight difference.
+There is an analytical solution for phong! According to multiple other sources, there are no analytical solutions to other BRDFs. However, this isn't necessarily the best method....
 
-There is an analytical solution for phong! According to multiple other sources, there are no analytical solutions to other BRDFs.
-
-Papers on the topic:
+Resources on the topic:
+* (The Brigade Engine Guy's Master Thesis (Must be good ;))) http://repository.tudelft.nl/view/ir/uuid%3A4a5be464-dc52-4bd0-9ede-faefdaff8be6/
+  * Good explanation of Importance Sampling on page 25, exactly what I searched for
 * (2004 paper) Efficient BRDF Importance Sampling Using a Factored Representation  http://cseweb.ucsd.edu/~ravir/papers/brdf/
 * (2010 course) Importance Sampling for Production Rendering http://www.igorsklyar.com/system/documents/papers/4/fiscourse.comp.pdf
   * Derives analytical phong (comparatively easy)
