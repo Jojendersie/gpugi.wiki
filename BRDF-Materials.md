@@ -5,6 +5,8 @@ Key problem: Whatever BRDF we have, we need to sample it (generate random rays w
 Brute Force method: Generate random rays (uniform), calculate BRDF to attenuate color.
 -> Bad convergence to expect.
 
+Opposed to: Importance Sampling. Sample either with exact probability or with almost correct probability and weight difference.
+
 There is an analytical solution for phong! According to multiple other sources, there are no analytical solutions to other BRDFs.
 
 Papers on the topic:
