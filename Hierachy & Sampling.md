@@ -53,19 +53,26 @@
 
 ## Stackless Tree Traversal
 
-* Sources on Johannes traversal idea:
+* Sources on Johannes traversal idea (escape pointer):
+  * Extremely hard to find: [first mentioning](http://dl.acm.org/citation.cfm?id=1198745)
+    * Improvement for GPU with coherent ray packets: [Ray casting using a roped BVH with CUDA](http://dl.acm.org/citation.cfm?id=1980483) 2009
+      * Very detailed about gpu data structures
   * Page 59: (a master thesis) http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.122.1211
     * No need for child pointer :)
     * NO PRIOR WORK?!!! IMPOSSIBLE O_O
   * [Improvement](https://hal.archives-ouvertes.fr/file/index/docid/497793/filename/wepa_toczek.pdf) upon previous one with multiple lists to alleviate worst cases, didn't understand so far ... 
 
+* 2013 [Stackless Multi-BVH Traversal for CPU, MIC and GPU Ray Tracing](http://cg.iit.bme.hu/~afra/publications/afra2013cgf_mbvhsl.pdf)
+  * Excellent related work section! (Or maybe I didn't read the others good enough ;) - sad I found it so late)
+  * About escape pointer: "The downside of this approach is that it can traverse the BVH only in a pre-defined order, without taking into account ray directions or node distances, which incurs a major performance penalty."
+  *
 * [Dynamic Stackless Binay Tree Traversal](https://software.intel.com/en-us/articles/dynamic-stackless-binary-tree-traversal): Cool idea from intel, works with bitmasks. Binary tree only.
   * Personal summary: If you have a more or less balanced binary tree and always go left first, then it is sufficient to store levelStart = 2^currentDepth and levelIndex (index in level from left). Then you know your whole path!
   * I don't see yet what to do with unbalanced trees. But then I didn't read the details yet.
+* [Stackless KD-Tree Traversal for High Performance GPU Ray Tracing](http://www.johannes-guenther.net/StacklessGPURT/StacklessGPURT.pdf) Works only on KD-Trees, has many ptrs per node.
 * [Restart Trail for Stackless BVH Traversal](hhttps://research.nvidia.com/publication/restart-trail-stackless-bvh-traversal)
   * ppt better than pdf for understanding ;)
   * uses "ray shortening": If ray didn't hit sth. create a shorter ray and restart the process
   * uses "short-stack": Only n topmost stack entries stored. Shorten ray & restart if stack is exhausted
   * introduces "restart trail" (bit mask) to alleviate problems with double processing on ray shortenings
   * don't get the whole picture so far
-* [Stackless KD-Tree Traversal for High Performance GPU Ray Tracing](http://www.johannes-guenther.net/StacklessGPURT/StacklessGPURT.pdf) Works only on KD-Trees, has many ptrs per node.
