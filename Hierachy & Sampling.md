@@ -48,7 +48,7 @@
   * Nodes in 1D texture enforce use of texture cache
   * Triangles directly from memory
 * They actually improved the packet traversal (stack sharing) with ballot voting, just as Johannes predicted
-* Looks like they never heard of your, or any other stackless traversal tree technique o.ô
+* Looks like they never heard of your, or any other stack-less traversal tree technique o.ô
 
 
 ## Stackless Tree Traversal
@@ -62,4 +62,10 @@
 * [Dynamic Stackless Binay Tree Traversal](https://software.intel.com/en-us/articles/dynamic-stackless-binary-tree-traversal): Cool idea from intel, works with bitmasks. Binary tree only.
   * Personal summary: If you have a more or less balanced binary tree and always go left first, then it is sufficient to store levelStart = 2^currentDepth and levelIndex (index in level from left). Then you know your whole path!
   * I don't see yet what to do with unbalanced trees. But then I didn't read the details yet.
+* [Restart Trail for Stackless BVH Traversal](hhttps://research.nvidia.com/publication/restart-trail-stackless-bvh-traversal)
+  * ppt better than pdf for understanding ;)
+  * uses "ray shortening": If ray didn't hit sth. create a shorter ray and restart the process
+  * uses "short-stack": Only n topmost stack entries stored. Shorten ray & restart if stack is exhausted
+  * introduces "restart trail" (bit mask) to alleviate problems with double processing on ray shortenings
+  * don't get the whole picture so far
 * [Stackless KD-Tree Traversal for High Performance GPU Ray Tracing](http://www.johannes-guenther.net/StacklessGPURT/StacklessGPURT.pdf) Works only on KD-Trees, has many ptrs per node.
