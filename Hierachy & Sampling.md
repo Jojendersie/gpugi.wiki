@@ -51,7 +51,7 @@
 * Looks like they never heard of your, or any other stack-less traversal tree technique o.ô
 
 
-## Stackless Tree Traversal
+## (Stackless) Tree Traversal
 
 * Sources on Johannes traversal idea (escape pointer):
   * Extremely hard to find: [first mentioning](http://dl.acm.org/citation.cfm?id=1198745)
