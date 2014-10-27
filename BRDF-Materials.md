@@ -30,7 +30,10 @@ Resources on the topic:
   * requres ~90 Quadtrees per BRDF(parametrization) -> 1MB mem.
 
 
+## General BRDF Notes
+[Talk Slides](http://people.csail.mit.edu/wojciech/BRDFValidation/ExperimentalValidation-talk.pdf) of a good experimantal comparision of basic BRDFs.
 
 ## Hierarchical BRDF
 
 TODO
+
