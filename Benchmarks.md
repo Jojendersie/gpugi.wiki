@@ -12,3 +12,39 @@ testscene.txt, pathtracer, 16 bounces RR
     GK104   03.11.  8x16    168 ms
     GK104   03.11.  16x16   191 ms
     GK104   03.11.  32x32   237 ms
+
+
+### Notes on Architecture
+Kepler -> Maxwell
+* Larger L2 Cache
+  * 256KiB (GK107) -> 2 MiB (GM107/GM204)
+  * Note: 2 Whitepaper to GTX980 says 512KiB GK107 another Whitepaper and Wiki say 256KiB
+* Less Bandwidth ( -> 256bit)
+* Twice as many resident blocks per Multiprocessor (16 -> 32)
+* More or equal Rops (total 16 (GK104, GM107) -> 32 (GM204))
+* More Texture Units (32 (GK104) -> 40 (GM207))
+* Similar Occupancy behaviour
+* Both 255 registers (float) per Thread
+* Dependent math latencies "significantly reduced", better integer throughput
+* L1 and texture caches are now merged
+* More Shared Memory.. per SM not per Thread
+  * 48KB (GK107) -> 64kB (GM107), 86KB (GM204)
+  * no longer in L1 Cache
+* New features (GM104): Conservative Rasterization, third generation of delta color compression (passive!)
+
+General notes:
+* "As with Kepler, global loads in Maxwell are cached in L2 only, unless using the LDG read-only data cache mechanism introduced in Kepler."
+  * const + restrict activates it in CUDA (so propably readonly + restrict in GLSL)
+* Only very few differences between GM107 -> GM204
+  * Mainly in newer "PolyMorph Engine" (~ fixed function stuff)
+* Special function units still exist!
+  * one Load/Store & SpecialFunctionUnit every 
+     * .. 4 cores GM204
+     * .. 6 cores GK104
+* Signed int is faster than Unsigned int
+
+
+Sources:
+ * [Wikipedia on Maxwell](http://en.wikipedia.org/wiki/Maxwell_%28microarchitecture%29), [Wikipedia on CUDA](http://en.wikipedia.org/wiki/CUDA)
+ * [GeForce GTX750 Whitepaper](http://international.download.nvidia.com/geforce-com/international/pdfs/GeForce-GTX-750-Ti-Whitepaper.pdf), [GeForce GTX980 Whitepaper](http://international.download.nvidia.com/geforce-com/international/pdfs/GeForce_GTX_980_Whitepaper_FINAL.PDF)
+ * [Tuning CUDA Applications for Maxwell](http://docs.nvidia.com/cuda/maxwell-tuning-guide/index.html#axzz3I2Ix1ubW)
