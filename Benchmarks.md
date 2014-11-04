@@ -12,6 +12,14 @@ testscene.txt, pathtracer, 16 bounces RR
     GK104   03.11.  8x16    168 ms
     GK104   03.11.  16x16   191 ms
     GK104   03.11.  32x32   237 ms
+    GM107   04.11.  4x8     206 ms
+    GM107   04.11.  8x8     200 ms
+    GM107   04.11.  8x16    203 ms
+    GM107   04.11.  16x16   212 ms
+    GK104   04.11.  8x8     135 ms
+    GK104   04.11.  16x16   128 ms
+
+* Optimization 03.11.->04.11.: using TextureBuffer instead of ShaderStorageBuffer
 
 
 ### Notes on Architecture
