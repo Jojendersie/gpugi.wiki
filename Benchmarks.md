@@ -12,15 +12,20 @@ testscene.txt, pathtracer, 16 bounces RR
     GK104   03.11.  8x16    168 ms
     GK104   03.11.  16x16   191 ms
     GK104   03.11.  32x32   237 ms
+
     GM107   04.11.  4x8     206 ms
     GM107   04.11.  8x8     200 ms
     GM107   04.11.  8x16    203 ms
     GM107   04.11.  16x16   212 ms
     GK104   04.11.  8x8     135 ms
     GK104   04.11.  16x16   128 ms
+
     GM107   05.11.  8x8     195 ms
     GM107   05.11.  8x16    200 ms
     GM107   05.11.  16x16   218 ms
+    GK104   05.11.  8x8     146 ms (145ms no if-if)
+    GK104   05.11.  8x16    137 ms (125ms no if-if)
+    GK104   05.11.  16x16   158 ms (138ms no if-if)
 
 * Optimization 03.11.->04.11.: using TextureBuffer instead of ShaderStorageBuffer
 * Optimization+Feature 04.11.->05.11.: if-if implementation, light cache instead hard coded light
@@ -29,8 +34,6 @@ testscene.txt, pathtracer, 16 bounces RR
 ### Notes on Architecture
 Kepler -> Maxwell
 * Larger L2 Cache
-  * 256KiB (GK107) -> 2 MiB (GM107/GM204)
-  * Note: 2 Whitepaper to GTX980 says 512KiB GK107 another Whitepaper and Wiki say 256KiB
 * Less Bandwidth ( -> 256bit)
 * Twice as many resident blocks per Multiprocessor (16 -> 32)
 * More or equal Rops (total 16 (GK104, GM107) -> 32 (GM204))
@@ -40,7 +43,7 @@ Kepler -> Maxwell
 * Dependent math latencies "significantly reduced", better integer throughput
 * L1 and texture caches are now merged
 * More Shared Memory.. per SM not per Thread
-  * 48KB (GK107) -> 64kB (GM107), 86KB (GM204)
+  * 48KB (GK104) -> 64kB (GM107), 86KB (GM204)
   * no longer in L1 Cache
 * New features (GM104): Conservative Rasterization, third generation of delta color compression (passive!)
 
