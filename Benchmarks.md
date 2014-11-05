@@ -20,12 +20,12 @@ testscene.txt, pathtracer, 16 bounces RR
     GK104   04.11.  8x8     135 ms
     GK104   04.11.  16x16   128 ms
 
-    GM107   05.11.  8x8     195 ms
-    GM107   05.11.  8x16    200 ms
-    GM107   05.11.  16x16   218 ms
-    GK104   05.11.  8x8     146 ms (145ms no if-if)
-    GK104   05.11.  8x16    137 ms (125ms no if-if)
-    GK104   05.11.  16x16   158 ms (138ms no if-if)
+    GM107   05.11.  8x8     195 ms (before fix) 
+    GM107   05.11.  8x16    200 ms (before fix) 
+    GM107   05.11.  16x16   218 ms (before fix) 
+    GK104   05.11.  8x8     135 ms (146ms before fix) (145ms no if-if)
+    GK104   05.11.  8x16    116 ms (137ms before fix) (125ms no if-if)
+    GK104   05.11.  16x16   128 ms (158ms before fix) (138ms no if-if)
 
 * Optimization 03.11.->04.11.: using TextureBuffer instead of ShaderStorageBuffer
 * Optimization+Feature 04.11.->05.11.: if-if implementation, light cache instead hard coded light
